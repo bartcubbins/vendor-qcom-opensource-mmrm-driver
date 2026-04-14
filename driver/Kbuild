@@ -1,3 +1,7 @@
+ifeq ($(MMRM_ROOT),)
+MMRM_ROOT := $(srctree)/techpack/mmrm
+endif
+
 ifdef CONFIG_MSM_MMRM
 LINUXINCLUDE += -I$(MMRM_ROOT)/driver/src
 
