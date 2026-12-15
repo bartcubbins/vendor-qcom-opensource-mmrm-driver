@@ -1,5 +1,6 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module", "ddk_submodule")
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load("//build:somc.bzl", "KERNEL")
 
 def _register_module_to_map(module_map, name, path, config_option, srcs, deps):
 
@@ -39,7 +40,7 @@ def mmrm_driver_modules_entry(hdrs = []):
 
 def define_target_variant_modules(target, variant, registry, modules, config_options = []):
     kernel_build = "{}_{}".format(target, variant)
-    kernel_build_label = "//msm-kernel:{}".format(kernel_build)
+    kernel_build_label = "{}:{}".format(KERNEL, kernel_build)
     modules = [registry.get(module_name) for module_name in modules]
     options = _get_kernel_build_options(modules, config_options)
     build_print = lambda message : print("{}: {}".format(kernel_build, message))
@@ -57,7 +58,7 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             name = rule_name,
             srcs = module_srcs,
             out = "{}.ko".format(module.name),
-            deps = ["//msm-kernel:all_headers"] + registry.hdrs,
+            deps = [KERNEL + ":all_headers"] + registry.hdrs,
             local_defines = options.keys()
         )
         all_module_rules.append(rule_name)
